@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Galería del Servicio</title>
+<style>
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; text-align: center; background-color: #f9f9f9; }
+h2 { color: #5c5e5f; margin-bottom: 30px; }
+
+.carrusel-container { position: relative; max-width: 800px; margin: auto; }
+.carrusel-contenido { width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+.carrusel-contenido img,
+.carrusel-contenido video { width: 100%; border-radius: 10px; }
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    padding: 16px;
+    color: #fff;
+    font-size: 30px;
+    border: none;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+.prev { left: -50px; }
+.next { right: -50px; }
+.prev:hover, .next:hover { background: rgba(0,0,0,0.6); }
+
+.miniaturas { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.miniaturas img,
+.miniaturas video {
+  width: 100px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.miniaturas img.active,
+.miniaturas video.active { border: 2px solid #000000; }
+</style>
+</head>
+<body>
+<h2 id="titulo-servicio">Servicio</h2>
+<div class="carrusel-container">
+  <button class="prev">&#10094;</button>
+  <div id="carrusel-contenedor"></div>
+  <button class="next">&#10095;</button>
+</div>
+<div class="miniaturas" id="miniaturas"></div>
+
+<script>
+// Obtener servicio desde URL
+const params = new URLSearchParams(window.location.search);
+const servicio = params.get('servicio');
+
+// Fotos y videos por servicio
+const mediosServicios = {
+  ventanas: [
+    { tipo: 'foto', src: 'media/ventanas2.jpg' },
+    { tipo: 'foto', src: 'media/ventanas3.jpg' },
+    { tipo: 'video', src: 'media/video1.mp4' }
+  ],
+  patio: [
+    { tipo: 'foto', src: 'media/imagen1.jpg' },
+    { tipo: 'foto', src: 'media/imagen10.jpg' },
+    { tipo: 'video', src: 'media/video2.mp4' }
+  ],
+  electrico: [
+    { tipo: 'foto', src: 'media/imagen4.jpg' },
+    { tipo: 'foto', src: 'media/imagen6.jpg' },
+    { tipo: 'video', src: 'media/video3.mp4' }
+  ]
+};
+
+// Título dinámico
+const titulo = document.getElementById('titulo-servicio');
+if(servicio === 'ventanas') titulo.textContent = 'Lavado de Ventanas';
+else if(servicio === 'patio') titulo.textContent = 'Limpieza de Patio';
+else if(servicio === 'electrico') titulo.textContent = 'Lavado Eléctrico';
+
+// Carrusel
+const carruselContenedor = document.getElementById('carrusel-contenedor');
+const miniaturasDiv = document.getElementById('miniaturas');
+let mediosActuales = mediosServicios[servicio] || [];
+let indexActual = 0;
+
+function mostrarMedio(i){
+  indexActual = i;
+  carruselContenedor.innerHTML = '';
+  const medio = mediosActuales[i];
+  let elemento;
+  if(medio.tipo==='foto'){
+    elemento = document.createElement('img');
+    elemento.src = medio.src;
+  } else {
+    elemento = document.createElement('video');
+    elemento.src = medio.src;
+    elemento.controls = true;
+  }
+  elemento.classList.add('carrusel-contenido');
+  carruselContenedor.appendChild(elemento);
+
+  document.querySelectorAll('#miniaturas *').forEach((m, idx) => {
+    m.classList.toggle('active', idx === i);
+  });
+}
+
+// Crear miniaturas
+mediosActuales.forEach((medio,i)=>{
+  let mini;
+  if(medio.tipo==='foto') mini=document.createElement('img');
+  else mini=document.createElement('video');
+  mini.src=medio.src;
+  if(medio.tipo==='video') mini.muted=true;
+  mini.addEventListener('click',()=>mostrarMedio(i));
+  miniaturasDiv.appendChild(mini);
+});
+
+// Inicializar carrusel
+if(mediosActuales.length>0) mostrarMedio(0);
+
+// Navegación
+document.querySelector('.prev').onclick = ()=>mostrarMedio((indexActual-1+mediosActuales.length)%mediosActuales.length);
+document.querySelector('.next').onclick = ()=>mostrarMedio((indexActual+1)%mediosActuales.length);
+</script>
+</body>
+</html>

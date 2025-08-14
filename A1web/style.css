@@ -1,0 +1,664 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Para quitar margen/padding del body para que ocupe todo */
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden; /* Evitar scroll horizontal */
+}
+
+/* Contenedor del carrusel */
+#galeria {
+  width: 100vw;       /* Ancho total de la ventana */
+  margin-left: calc(-50vw + 50%);
+  padding: 0;         /* Quitar padding para que no haya espacio */
+}
+
+/* Carrusel principal */
+/* Carrusel ocupa todo el ancho sin márgenes */
+/* Carrusel ocupa todo el ancho sin márgenes laterales */
+#galeria {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  padding: 0;
+}
+
+/* Carrusel horizontal, pero más largo verticalmente */
+.gallery-carousel {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+  padding: 1.5rem 0;
+  width: 100%;
+  height: 450px; /* Aumentado para hacerlo más alto */
+  box-sizing: border-box;
+}
+
+.gallery-slide {
+  flex: 1 1 32%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-slide img,
+.gallery-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  animation: slide-in 1s ease-out;
+}
+
+
+
+  
+  /* Info centrada */
+  .info {
+  background: #f0f0f0;
+  color: #000;
+  text-align: center;
+  padding: 2rem 1rem;
+
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  box-sizing: border-box;
+}
+.main-nav {
+  background-color: #000;
+  padding: 0.5rem 0;
+  margin-bottom: 0; /* ← importante */
+}
+
+.info {
+  margin-top: 0; /* ← eliminar espacio arriba */
+  padding: 2rem 1rem;
+  background: #f0f0f0;
+  color: #000;
+  text-align: center;
+
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  box-sizing: border-box;
+}
+
+
+  
+  .info h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .info p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: auto;
+  }
+  
+  /* Footer / contacto */
+  footer {
+    background: #222;
+    color: white;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-size: 1rem;
+  }
+  
+  footer a {
+    color: #8f9091;
+    text-decoration: none;
+    margin: 0 0.5rem;
+    display: inline-block;
+  }
+  
+
+.company-name {
+  font-family: 'Archivo Narrow', Arial, sans-serif;
+  font-weight: 700;
+  color: #b2b0a5;
+  font-size: 2rem;
+  letter-spacing: 1.5px;
+}
+
+
+
+ 
+  /* Responsive */
+  @media (max-width: 768px) {
+    .logo-container {
+      flex-direction: column; /* Apilar el logo y el nombre verticalmente */
+      align-items: center; /* Alineación centrada */
+    }
+  
+    .company-name {
+      font-size: 1.5rem; /* Tamaño de fuente más pequeño en pantallas pequeñas */
+    }
+  }
+  
+  
+ /* Estilo general para todo el documento */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* Contenedor del logo y nombre */
+.logo-banner {
+  background-color: #000;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px; /* <-- Aquí separas del menú */
+}
+
+.main-nav {
+  background-color: #000;
+  width: 100%;
+}
+
+
+
+/* Contenedor interno para alinear logo y nombre */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-banner img {
+  height: 80px;
+  object-fit: contain;
+}
+
+.company-name {
+  color: #b2b0a5;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+/* Barra de navegación */
+.main-nav {
+  background-color: #000;
+  padding: 1.2rem 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.main-nav ul {
+  display: flex;
+  justify-content: center; /* Centrado horizontal */
+  align-items: center;
+  gap: 30px; /* Espacio entre los elementos */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav ul li a {
+  color: white;
+  font-size: 1.5rem;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.main-nav ul li a:hover {
+  color: #ccc;
+}
+
+
+
+
+/* Estilo para el resto de la página */
+body {
+  background-color: #fff;
+  color: #333;
+  text-align: center;
+}
+
+/* Responsividad para pantallas pequeñas */
+@media (max-width: 768px) {
+  .logo-container {
+    flex-direction: column; /* Apilar el logo y el nombre verticalmente */
+    align-items: center; /* Centrado de los elementos */
+  }
+
+  .company-name {
+    font-size: 1.5rem; /* Tamaño de fuente más pequeño en pantallas pequeñas */
+  }
+}
+  
+  .main-nav ul li a {
+    color: rgb(255, 251, 251);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+  }
+  
+  .main-nav ul li a:hover {
+    color: #9b9b9a;
+  }
+  
+  .slogan {
+    background-color: #f4f7fc;
+    color: #0a0a0b;
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  
+ .flotantes-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 10px;
+  margin-top: -20px;
+}
+
+.card {
+  flex: 1 1 200px;
+  max-width: 300px;
+  background: linear-gradient(135deg, #dbd9d9, #dbd9d9);
+  border-left: 4px solid #101213;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 16px 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  color: #0f0f0f;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  font-size: 0.95rem;
+  color: #0f0e0e;
+  line-height: 1.4;
+  text-align: justify;
+}
+
+.horario-card {
+  background-color: #0f172a;
+  color: #080808;
+  border-left: 4px solid #0d0e0e;
+}
+
+.horario-card h2 {
+  color: #0c0c0c;
+}
+
+.horario-card ul {
+  list-style: none;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.horario-card li {
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #111212;
+}
+
+
+
+  .company-name .highlight {
+  color: white;
+}
+
+  .company-name {
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif,  sans-serif;
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: 1.5px;
+  color: #b2b0a5;
+}
+
+ .servicios-section {
+    padding: 50px 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+}
+
+.servicios-section h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: #333;
+}
+.servicios-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.servicio-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 300px;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.servicio-card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.servicio-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #000000;
+}
+
+.servicio-card p {
+    font-size: 16px;
+    color: #555;
+}
+
+.servicio-card:hover {
+    transform: translateY(-10px); /* Pequeño efecto al pasar el mouse */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.main-nav {
+  background-color: #000;
+  padding: 0.5rem 0;
+  margin-bottom: 0; /* ← importante */
+}
+
+.info {
+  margin-top: 0; /* ← eliminar espacio arriba */
+  padding: 2rem 1rem;
+  background: #f0f0f0;
+  color: #000;
+  text-align: center;
+
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  box-sizing: border-box;
+}
+.carruseles {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap; /* Para que en pantallas pequeñas se acomoden uno debajo del otro */
+}
+
+.carrusel {
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  background: black;
+}
+
+.carrusel img,
+.carrusel video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Importar tipografías universales */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap');
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Estilo del body */
+body {
+  background-color: #f5f5f5; /* gris muy claro */
+  color: #333; /* texto gris oscuro */
+  font-family: 'Open Sans', sans-serif;
+}
+
+/* Título principal */
+.titulo-principal {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: black;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.titulo-principal span {
+  font-family: 'Bahnschrift Condensed', 'Montserrat', sans-serif;
+  color: white;
+  background-color: black;
+  padding: 0 10px;
+  border-radius: 4px;
+}
+
+/* Carruseles */
+.carrusel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.carrusel img, 
+.carrusel video {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Texto general */
+p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+
+.btn-ver-fotos {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 15px;
+    width: 150px;
+    background-color: #090909;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s, transform 0.2s;
+    text-align: center;
+}
+
+.btn-ver-fotos:hover {
+    background-color: #000000;
+    transform: translateY(-2px);
+}
+
+
+.btn:hover {
+  background-color: #444;
+}
+
+/* Estilo base para los enlaces de contacto */
+#contacto {
+    font-family: 'Trebuchet MS', Helvetica, sans-serif;
+    font-size: 16px;
+    color: #444444;
+    line-height: 1.6;
+}
+/* Iconos junto a los enlaces */
+#contacto i {
+  color: #ccc;
+  transition: color 0.3s ease;
+}
+
+/* Efecto hover: texto e íconos en blanco */
+#contacto a:hover,
+#contacto i:hover {
+  color: #fff;
+}
+.btn-modal {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.btn-modal:hover {
+    background-color: #0056b3;
+}
+
+/* Modal */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: auto;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-content img {
+    max-width: 45%;
+    border-radius: 10px;
+}
+
+.cerrar {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.carrusel-container {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+}
+
+.carrusel-contenido {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.carrusel-contenido img,
+.carrusel-contenido video {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  padding: 16px;
+  color: #fff;
+  font-size: 30px;
+  border: none;
+  background: rgba(0,0,0,0.3);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.prev { left: -50px; }
+.next { right: -50px; }
+.prev:hover, .next:hover { background: rgba(0,0,0,0.6); }
+
+.miniaturas img,
+.miniaturas video {
+  width: 100px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.miniaturas img.active,
+.miniaturas video.active {
+  border: 2px solid #007BFF;
+}

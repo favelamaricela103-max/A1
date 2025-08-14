@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>A1 Cleaning Services</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      </head>
+      
+      
+    <script>
+  const slide1Items = [
+    '<img src="media/imagen4.jpg" alt="Foto 4">',
+    '<img src="media/imagen7.jpg" alt="Foto 7">',
+    '<video src="media/video2.mp4" autoplay muted loop></video>',
+    '<img src="media/imagen8.jpg" alt="Foto 8">',
+    '<video src="media/video5.mp4" autoplay muted loop></video>'
+  ];
+
+  const slide2Items = [
+    '<img src="media/imagen5.jpg" alt="Foto 5">',
+    '<video src="media/video3.mp4" autoplay muted loop></video>',
+    '<img src="media/imagen6.jpg" alt="Foto 6">',
+    '<video src="media/video4.mp4" autoplay muted loop></video>',
+    '<img src="media/imagen7.jpg" alt="Foto 7">'
+  ];
+
+  const slide3Items = [
+    '<video src="media/video4.mp4" autoplay muted loop></video>',
+    '<img src="media/imagen4.jpg" alt="Foto 4">',
+    '<video src="media/video2.mp4" autoplay muted loop></video>',
+    '<img src="media/imagen8.jpg" alt="Foto 8">',
+    '<img src="media/imagen5.jpg" alt="Foto 5">'
+  ];
+
+  let index1 = 0, index2 = 0, index3 = 0;
+
+  setInterval(() => {
+    index1 = (index1 + 1) % slide1Items.length;
+    index2 = (index2 + 1) % slide2Items.length;
+    index3 = (index3 + 1) % slide3Items.length;
+
+    document.getElementById("slide1").innerHTML = slide1Items[index1];
+    document.getElementById("slide2").innerHTML = slide2Items[index2];
+    document.getElementById("slide3").innerHTML = slide3Items[index3];
+  }, 5000); // cambia cada 5 segundos
+</script>
+
+<body>
+  
+
+    <!-- Logo de la empresa -->
+    <header class="logo-banner"><link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet" />
+
+      <div class="logo-container">
+        <img src="media/logoA1.png" alt="A1 CLEANING SERVICES" />
+       <h1 class="company-name">A1 CLEANING <span class="highlight">SERVICES</span></h1>
+
+
+      </div>
+    </header>
+    
+  <nav class="main-nav">
+  <ul>
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+</nav>
+
+
+<nav class="main-nav">
+  <!-- Menú aquí -->
+</nav>
+<!-- Información de servicios -->
+<section class="info">
+  <h1>We are A1 Cleaning Services</h1>
+  <p>Podemos ayudarte a limpiar ventanas, patios, y más. Calidad garantizada.</p>
+</section>
+
+
+  
+  
+      
+  
+<!-- Carrusel tipo galería de 3 barras -->
+  <section id="galeria">
+  <div class="gallery-carousel">
+    <div class="gallery-slide" id="slide1">
+      <img src="media/imagen1.jpg" alt="Foto 1">
+    </div>
+    <div class="gallery-slide" id="slide2">
+      <video src="media/video1.mp4" autoplay muted loop></video>
+    </div>
+    <div class="gallery-slide" id="slide3">
+      <img src="media/imagen2.jpg" alt="Foto 2">
+    </div>
+  </div>
+  
+ <div class="flotantes-container">
+  <div class="card about-card">
+    <h2>Sobre A1 Cleaning Services</h2>
+    <p>Somos una empresa comprometida con la limpieza profesional de espacios residenciales y comerciales. Nuestro equipo está capacitado para ofrecer un servicio de calidad, confiable y eficiente.</p>
+  </div>
+
+  <div class="card horario-card">
+    <h2>Horario de atención</h2>
+    <ul>
+      <li>Lunes: 8:00 AM - 6:00 PM</li>
+      <li>Martes: 8:00 AM - 6:00 PM</li>
+      <li>Miércoles: 8:00 AM - 6:00 PM</li>
+      <li>Jueves: 8:00 AM - 6:00 PM</li>
+      <li>Viernes: 8:00 AM - 6:00 PM</li>
+      <li>Sábado: 9:00 AM - 3:00 PM</li>
+      <li>Domingo: Cerrado</li>
+    </ul>
+  </div>
+</div>
+
+
+
+ 
+  
+  <!-- Contacto -->
+  <section id="contacto" class="contact-section">
+  <footer>
+    <p>
+       <i class="fas fa-phone"></i> <a href="tel:+1234567890" class="contacto">Teléfono</a> |
+      <i class="fas fa-envelope"></i> <a href="mailto:contacto@A1CleaningServices.com?subject=Consulta%20de%20servicio&body=Hola,%20quiero%20saber%20más%20sobre%20sus%20servicios.">Escríbenos</a>
+
+      <i class="fab fa-instagram"></i> <a href="https://www.instagram.com/_maricelafavela?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr" target="_blank">Instagram</a> |
+      <i class="fab fa-facebook"></i> <a href="https://www.facebook.com/maricela.favelazavala?mibextid=wwXIfr" target="_blank">Facebook</a>
+    </p>
+  </footer>
+  
+  
+
